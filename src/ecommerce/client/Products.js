@@ -1,116 +1,244 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import { useParams } from "react-router-dom";
 
-function Products(){
-  const [search,setSearch] = useState("");
+function Products() {
+    const [category, setCategory] = useState("All");
+    const [brand, setBrand] = useState("All");
+    const [sort, setSort] = useState("");
 
-  const products =[
-    {
-      id:1,
-      name:"Refrigerator",
-      price: 24000,
+    const [searchInput, setSearchInput] = useState("");
+    const [search, setSearch] = useState("");
 
-      category: "Electronics",
-      rating: "⭐⭐⭐⭐☆",
-      image: "/images/refrigerator.jpg"
-    },
+    const handleSearch = () => {
+        setSearch(searchInput);
+    };
 
-     {
-            id: 2,
-            name: "Washing Machine",
-            price: 18000,
-            category: "Laundry",
-            rating: "⭐⭐⭐⭐⭐",
-            image: "/images/washing-machine.jpg"
+    const [products] = useState([
+        {
+            id: 1,
+            name: "Samsung Refrigerator",
+            brand: "Samsung",
+            category: "Electronics",
+            price: 24000,
+            rating: 4,
+            stock: true,
+            image: "/images/refrigerator.jpg",
         },
-         {
+        {
+            id: 2,
+            name: "LG Washing Machine",
+            brand: "LG",
+            category: "Laundry",
+            price: 18000,
+            rating: 5,
+            stock: true,
+            image: "/images/washing-machine.jpg",
+        },
+        {
             id: 3,
             name: "Microwave Oven",
+            brand: "IFB",
+            category: "Kitchen",
             price: 8000,
-            category: "Kitchen",
-            rating: "⭐⭐⭐⭐☆",
-            image: "/images/microwave.jpg"
+            rating: 4,
+            stock: false,
+            image: "/images/microwave.jpg",
         },
-        {
-            id: 4,
-            name: "Air Conditioner",
-            price: 35000,
-            category: "Cooling",
-            rating: "⭐⭐⭐⭐⭐",
-            image: "/images/air-conditioner.jpg"
-        },
-        {
-            id: 5,
-            name: "Television",
-            price: 40000,
-            category: "Electronics",
-            rating: "⭐⭐⭐⭐☆",
-            image: "/images/television.jpg"
-        },
-        {
-            id: 6,
-            name: "Mixer Grinder",
-            price: 3500,
-            category: "Kitchen",
-            rating: "⭐⭐⭐⭐☆",
-            image: "/images/mixer-grinder.jpg"
-        }
-  ];
+    ]);
 
-  const filterdProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase())
-);
-return(
-  <>
-  <Navbar />
-  <div className="products-container">
-    <h1>Our Products</h1>
+    const filteredProducts = [...products]
+        .filter((product) => {
+            const searchMatch = product.name
+                .toLowerCase()
+                .includes(search.toLowerCase());
 
-    <input
-          type="text"
-          placeholder="Search Products"
-          className="search-box"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-    />
-    <div className="product-grid">
-      {filterdProducts.map((product) => (
-           <div className="product-card" key={product.id}>
+            const categoryMatch =
+                category === "All" || product.category === category;
 
-            <img src={product.image} alt={product.name}/>
-            <h3>{product.name}</h3>
-                        
-                        <p className="price"><label className="tag">Price:</label> ₹{product.price}</p>
+            const brandMatch =
+                brand === "All" || product.brand === brand;
 
-                        <p className="category"><label className="tag">category:</label> {product.category}</p>
+            return searchMatch && categoryMatch && brandMatch;
+        })
+        .sort((a, b) => {
+            if (sort === "low") {
+                return a.price - b.price;
+            }
 
-                        <p className="rating"><label className="tag">rating:</label> {product.rating}</p>
+            if (sort === "high") {
+                return b.price - a.price;
+            }
 
-                        <div className="product-buttons">
+            return 0;
+        });
 
-        <Link to={`/products/${product.id}` }>
+    return (
+        <>
+            <Navbar />
 
-            <button className="details-btn">
-                View Details
-            </button>
+            <div className="products-container">
 
-        </Link>
-<Link to="/cart">
-       <button className="cart-btn">  
-            Add To Cart 
-        </button>
-        </Link> 
-        </div>
-           </div>
-      ))}
-    </div>
-          <Footer />
+                <h1>Our Products</h1>
 
-  </div>
-</>
-);
+                <div className="product-filters">
+
+                    <input
+                        type="text"
+                        placeholder="Search Products"
+                        value={searchInput}
+                        onChange={(e) =>
+                            setSearchInput(e.target.value)
+                        }
+                    />
+
+                    <button onClick={handleSearch}>
+                        Search
+                    </button>
+
+                    <select
+                        value={category}
+                        onChange={(e) =>
+                            setCategory(e.target.value)
+                        }
+                    >
+                        <option value="All">
+                            All Categories
+                        </option>
+
+                        <option value="Electronics">
+                            Electronics
+                        </option>
+
+                        <option value="Laundry">
+                            Laundry
+                        </option>
+
+                        <option value="Kitchen">
+                            Kitchen
+                        </option>
+                    </select>
+
+                    <select
+                        value={brand}
+                        onChange={(e) =>
+                            setBrand(e.target.value)
+                        }
+                    >
+                        <option value="All">
+                            All Brands
+                        </option>
+
+                        <option value="Samsung">
+                            Samsung
+                        </option>
+
+                        <option value="LG">
+                            LG
+                        </option>
+
+                        <option value="IFB">
+                            IFB
+                        </option>
+                    </select>
+
+                    <select
+                        value={sort}
+                        onChange={(e) =>
+                            setSort(e.target.value)
+                        }
+                    >
+                        <option value="">
+                            Sort By Price
+                        </option>
+
+                        <option value="low">
+                            Low To High
+                        </option>
+
+                        <option value="high">
+                            High To Low
+                        </option>
+                    </select>
+
+                </div>
+
+                <div className="products-grid">
+
+                    {filteredProducts.length > 0 ? (
+
+                        filteredProducts.map((product) => (
+
+                            <div
+                                className="product-card"
+                                key={product.id}
+                            >
+
+                                <img
+                                    src={product.image}
+                                    alt={product.name}
+                                />
+
+                                <h3>{product.name}</h3>
+
+                                <p>
+                                    <strong>Brand :</strong>{" "}
+                                    {product.brand}
+                                </p>
+
+                                <p>
+                                    <strong>Category :</strong>{" "}
+                                    {product.category}
+                                </p>
+
+                                <h4>₹{product.price}</h4>
+
+                                <p>
+                                    {"⭐".repeat(product.rating)}
+                                </p>
+
+                                <p>
+                                    {product.stock
+                                        ? "✅ In Stock"
+                                        : "❌ Out of Stock"}
+                                </p>
+
+                                <div className="product-buttons">
+
+                                    <Link
+                                        to={`/products/${product.id}`}
+                                    >
+                                        <button className="details-btn">
+                                            View Details
+                                        </button>
+                                    </Link>
+
+                                    <button className="cart-btn">
+                                        Add To Cart
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        ))
+
+                    ) : (
+
+                        <h2 className="no-products">
+                            No Products Found
+                        </h2>
+
+                    )}
+
+                </div>
+
+            </div>
+
+            <Footer />
+        </>
+    );
 }
-export default Products;  
+
+export default Products;

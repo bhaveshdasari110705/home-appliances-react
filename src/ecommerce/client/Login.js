@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-
+import { Link, useNavigate } from "react-router-dom";
+  
 function Login() {
 
     const navigate = useNavigate();
@@ -116,6 +116,8 @@ function Login() {
                     placeholder="Enter Password"
                     value={formData.password}
                     onChange={handleChange}
+                    specialCharacter="!@#$%^&*()_+[]{}|;:,.<>?/~`"
+                    required
                 />
 
                 {errors.password &&
@@ -129,7 +131,10 @@ function Login() {
                     Login
 
                 </button>
-
+                <p className="login-link">
+                    Don't have an account?{" "}
+                    <Link to="/register">Register</Link>
+                </p>
             </form>
 
         </div>
