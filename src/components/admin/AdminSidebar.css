@@ -1,0 +1,47 @@
+/* ==========================
+   ADMIN SIDEBAR
+========================== */
+
+.admin-sidebar{
+    width:250px;
+    min-height:calc(100vh - 70px);
+    background:#1e293b;
+    padding:25px 0;
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar-link{
+    color:#fff;
+    text-decoration:none;
+    padding:15px 25px;
+    font-size:16px;
+    transition:.3s;
+}
+
+.sidebar-link:hover{
+    background:#2563eb;
+}
+
+.sidebar-link.active{
+    background:#2563eb;
+    border-left:5px solid #f59e0b;
+}
+
+.logout{
+    margin-top:auto;
+    color:#f87171;
+}
+
+.logout:hover{
+    background:#dc2626;
+    color:#fff;
+}
+
+@media(max-width:768px){
+
+.admin-sidebar{
+    width:220px;
+}
+
+}
